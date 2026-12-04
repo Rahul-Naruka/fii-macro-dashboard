@@ -187,4 +187,9 @@ def main():
     print(f"Successfully updated {OUTPUT_FILE}")
 
 if __name__ == "__main__":
-    main()
+    main(for target_dir in ["data", "docs/data"]:
+        os.makedirs(target_dir, exist_ok=True)
+        out_path = os.path.join(target_dir, "daily-fii-macro.json")
+        with open(out_path, "w") as f:
+            json.dump(output_payload, f, indent=2)
+        print(f"Successfully updated {out_path}"))
